@@ -1,7 +1,7 @@
 version: 2.1
 
 orbs:
-  aws-cli: circleci/aws-cli@5.4.2
+  aws-cli: circleci/aws-cli@5.4.3
   node: circleci/node@7.2.1
 
 parameters:
@@ -16,7 +16,7 @@ commands:
       - run:
           name: Install kubectl
           command: |
-            KUBECTL_VERSION=1.35.6
+            KUBECTL_VERSION=1.37.3
             curl --fail -sLO "https://dl.k8s.io/release/v${KUBECTL_VERSION}/bin/linux/amd64/kubectl"
             curl --fail -sLO "https://dl.k8s.io/release/v${KUBECTL_VERSION}/bin/linux/amd64/kubectl.sha256"
             echo "$(cat kubectl.sha256)  kubectl" | sha256sum --check --status -
